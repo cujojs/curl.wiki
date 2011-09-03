@@ -1,5 +1,7 @@
 ### Paths in 0.5
 
+*work in progress* (actually, this is just notes at this point!)
+
 Goals
 ==========
 
