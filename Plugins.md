@@ -24,18 +24,18 @@ compatible plugin module and use it with curl.js.  curl.js also comes with its
 own collection of excellent plugins.  The following plugins are included with
 curl.js 0.5.x and more are *in the works*:
 
-* js! - loads non-AMD javascript files (non-blocking!)
+* [[plugins/js|**js!**]] - loads non-AMD javascript files (non-blocking!)
 	- supports ordering of javascript files
 	- can prefetch, but not execute a file for later execution
-* link! - loads css files using a LINK element (non-blocking!)
+* **link!** - loads css files using a LINK element (non-blocking!)
 	- ultra-fast and light
-* text! - loads text files using XHR (non-blocking!)
+* **text!** - loads text files using XHR (non-blocking!)
 	- for cross-domain text resouces, consider using JSON-P
-* domReady! - waits for the dom to be ready for manipulation
+* **domReady!** - waits for the dom to be ready for manipulation
 	- there is also a "curl/domReady" module if you prefer to receive a callback directly
-* async! - defers resolution of an AMD module that returns a promise
+* **async!** - defers resolution of an AMD module that returns a promise
 	- module does not have to be a true promise: any module that returns a `then(callback, errback)` method will work
-* css! - a more flexible css loader
+* **css!** - a more flexible css loader
 	- allows css to be built into javascript (when using cram)
 	- avoids 31-stylesheet limit in IE6-8
 	- normalizes some common, cross-browser stylesheet methods
