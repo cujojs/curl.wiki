@@ -24,7 +24,7 @@ compatible plugin module and use it with curl.js.  curl.js also comes with its
 own collection of excellent plugins.  The following plugins are included with
 curl.js 0.5.x and more are *in the works*:
 
-* [[plugins/js|**js!**]] - loads non-AMD javascript files (non-blocking!)
+* [[**js!**|plugins/js]] - loads non-AMD javascript files (non-blocking!)
 	- supports ordering of javascript files
 	- can prefetch, but not execute a file for later execution
 * **link!** - loads css files using a LINK element (non-blocking!)
