@@ -43,10 +43,9 @@ leave them unmodified, then keep reading. :)
 js! plugin options
 ---
 
-The js! plugin has a couple of per-resource options:
+The js! plugin has one per-resource option:
 
 * !order - forces evaluation of several scripts in the order listed
-* !noexec - loads, but does not execute a script
 
 !order option
 ---
@@ -101,12 +100,3 @@ curl({
 	}
 });
 ```
-
-!noexec option
----
-
-By using the same `type="text/cache"` trick as the !order option, the js! plugin
-can load a javascript file, but not execute it.  This could be handy for
-"priming the cache".
-
-Turning off prefetching (previous section) has no effect on the !noexec option.
