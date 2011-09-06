@@ -102,7 +102,7 @@ curl({
 
 Please refer to each plugin for information about its options.
 
-Build you own plugins!
+Build your own plugins!
 ---
 
 It's incredibly easy to create your own plugins.  Depending on the complexity of
