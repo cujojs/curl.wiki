@@ -1,4 +1,4 @@
-Welcome to the curl wiki!
+Welcome to the curl.js wiki!
 
 [[Writing AMD Modules]]
 
