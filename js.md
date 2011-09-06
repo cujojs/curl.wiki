@@ -43,9 +43,10 @@ leave them unmodified, then keep reading. :)
 js! plugin options
 ---
 
-The js! plugin has one per-resource option:
+The js! plugin has two per-resource options:
 
 * !order - forces evaluation of several scripts in the order listed
+* !test - ensures the js file loaded by testing for a globally available thing
 
 !order option
 ---
@@ -100,3 +101,37 @@ curl({
 	}
 });
 ```
+
+!test option
+---
+
+> This is an experimental feature and may change in a future release.
+
+The !test option is used to ensure a js file loaded in all browsers.  IE6-8
+and Opera (up to 11.1) don't execute an onerror handler when a script file fails
+to load.  This option helps ensure the loader can catch the error condition,
+anyways.
+
+Syntax:
+
+	"js!myscript.js!test=myapp.someObject.someProperty"
+
+With the above option, the js! plugin will test that
+`myapp.someObject.someProperty` exists at the global scope.  If it doesn't, it
+will assume the script did not load and proceed to call any error callbacks
+specified in any calls to `curl().then()`.
+
+Note: the !test option must be the last option in the resource-id!
+
+Good:
+
+```javascript
+curl(['js!jQuery.js!order!test=$', 'js!myplugin.js!order!test=$.myplugin']);
+```
+
+Bad:
+
+```javascript
+curl(['js!jQuery.js!test=$!order', 'js!myplugin.js!test=$.myplugin!order']);
+```
+
