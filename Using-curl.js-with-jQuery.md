@@ -27,6 +27,9 @@ should add the following path mapping to curl.js's config:
 		"jquery": "js/vender/jQuery/jquery.1.7.1.min"
 	}
 
+Path mappings allow modules to find dependencies without knowing their exact
+locations or file names.
+
 Here's a full example:
 
 	curl(
