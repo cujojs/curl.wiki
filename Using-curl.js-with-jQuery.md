@@ -6,7 +6,7 @@ As of jQuery 1.7.1, curl.js and jQuery get along great!
 However, if you're not experienced with modular programming, there are a
 few important things to know:
 
-1. You must map the path to jquery.js when configuring curl.js.
+You must map the path to jquery.js when configuring curl.js.
 ---
 
 jQuery registers itself as an *absolutely named module*.  curl.js (as well as
@@ -43,7 +43,7 @@ Here's a full example:
 		}
 	);
 
-2. `$` and `jQuery` are no longer available as global variables.
+`$` and `jQuery` are no longer available as global variables.
 ---
 
 If your code -- or third-party code -- relies on the `$` or `jQuery` global
@@ -110,7 +110,7 @@ can also do something like this:
 This method is slower than using pure modules, but should work for most jQuery
 plugins.
 
-3. curl.js does not prevent conflicts with third-party scripts that may load other versions of jQuery as an AMD module.
+curl.js does not prevent conflicts with third-party scripts that may load other versions of jQuery as an AMD module.
 ---
 
 There is no equivalent to $.noConflict() when jQuery is loaded as an AMD module.
