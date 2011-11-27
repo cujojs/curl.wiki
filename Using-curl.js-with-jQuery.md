@@ -58,13 +58,14 @@ There's a work-around for mixing modules and non-modules, but you're only
 complicating your code by using the work-around.  You're also just delaying
 the inevitable anyways:
 
-> Javascript is embracing modules. Your global hackfest must come to an end.
+> The javascript community is embracing modules. Your global hackfest must come to an end.
 
 The easiest way to convert your global hackfest to be module-ish is to
 wrap each file in a `define()` call:
 
 	define(['jquery'], function ($) {
 		// your not-very-modular code goes here
+		// return something useful to code that depends on this code
 	});
 
 If you were already using the "module pattern" (which is only somewhat modular)
@@ -76,7 +77,11 @@ this:
 		// you can put code here that could run before the dom is ready
 		define(['jquery'], function ($) {
 			// most of your code goes here
+			// return something useful!
 		});
+		// don't put code down here unless it is totally unrelated to
+		// whatever you returned from the define(). dependent modules could be
+		// executed before this code runs!
 	}(this));
 
 It's fairly easy to wrap most third-party plugins this way, too. However, most
@@ -97,13 +102,14 @@ can also do something like this:
 		},
 		["jquery"],
 		function ($, main) {
-			// expose $ and jQuery globally (ewww!)
+			// expose $ and jQuery globally (ewww!):
 			window.$ = window.jQuery = $;
 		}
 	).next(
 		// load plugins
 		["main", "js!plugin/foo.js", "js!plugin/bar.js"],
 		function (main) {
+			// code executed by main.init() can use plugins safely:
 			main.init();
 			// $ is global now:
 			$('html').removeClass('loading');
