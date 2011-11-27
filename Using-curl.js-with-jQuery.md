@@ -74,14 +74,18 @@ variables into the global scope, then your code will end up looking more like
 this:
 
 	(function (global) {
+
 		// you can put code here that could run before the dom is ready
+
 		define(['jquery'], function ($) {
 			// most of your code goes here
 			// return something useful!
 		});
+
 		// don't put code down here unless it is totally unrelated to
 		// whatever you returned from the define(). dependent modules could be
 		// executed before this code runs!
+
 	}(this));
 
 It's fairly easy to wrap most third-party plugins this way, too. However, most
