@@ -10,7 +10,9 @@ curl.js has a companion project, [cram.js](https://github.com/unscriptable/cram)
 
 cram.js is still under development.  We use it very successfully in a few projects already, but it is still at least one rev away from being production-worthy, imho.  In the mean time, please consider using James Burke's r.js (see below).  
 
-If you want to start using cram.js now, please use the dev branch [here](https://github.com/unscriptable/cram/tree/dev).
+cram.js only works with Rhino at the moment.  Because of its DI design and use of feature testing, it will be quite easy to make it work with Node, Ringo, and Narwhal, as well as with modern browsers (perform build from a url), wscript.exe on Windows, and JavaScriptCore on Mac OS X (in conjunction with a shell script). 
+
+If you want to start experimenting with cram.js now, please use the dev branch [here](https://github.com/unscriptable/cram/tree/dev).
 
 r.js
 ---
