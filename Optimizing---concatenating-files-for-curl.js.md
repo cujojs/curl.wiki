@@ -17,5 +17,5 @@ If you want to start experimenting with cram.js now, please use the dev branch [
 r.js
 ---
 
-curl.js can load optimized files built with r.js, the optimizer for [RequireJS](https://github.com/jrburke/requirejs).  Please note, however, that the AMD spec is still not solidified with regards to optimizing plugin-based resources.  cram.js and r.js use different approaches to working with plugins.  This means that you must use RequireJs's plugins -- *not curl.js's plugins* -- when using r.js.  
+curl.js can load optimized files built with r.js, the optimizer for [RequireJS](https://github.com/jrburke/requirejs).  Please note, however, that the AMD spec is still not solidified with regards to optimizing plugin-based resources.  cram.js and r.js use different approaches when working with plugins.  This means that you must use RequireJS's plugins -- *not curl.js's plugins* -- when using r.js.  
 
