@@ -6,4 +6,4 @@ Welcome to the curl.js wiki!
 
 [[Using curl.js with jQuery]]
 
-[[Optimizing---concatenating-files-for-curl.js]]
+[[Optimizing / concatenating files for curl.js]]
