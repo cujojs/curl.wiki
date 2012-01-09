@@ -23,7 +23,7 @@ A typical config might look like this:
 var mycfg = {
 	baseUrl: '/path/to/top/of/frontend/code',
 	paths: {
-		curl: 'awesome-opensource/curl',
+		curl: 'awesome-oss/curl',
 		my: 'my', // this isn't actually needed since it is the default
 		other: '../../other/third-party/js'
 	}
@@ -33,7 +33,7 @@ var mycfg = {
 In this scenario, curl.js will look for modules and other resources that start
 with "curl", "my", and "other" in specific locations.  Examples:
 
-* "curl/loader/cjsm11": "/path/to/top/of/frontend/code/awesome-opensource/curl/loader/cjsm11"
+* "curl/loader/cjsm11": "/path/to/top/of/frontend/code/awesome-oss/curl/loader/cjsm11"
 * "my/app/controller": "/path/to/top/of/frontend/code/my/app/controller"
 * "other/junk": "/path/to/top/of/other/third-party/js/other/junk"
 
