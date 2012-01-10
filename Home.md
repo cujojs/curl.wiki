@@ -1,6 +1,6 @@
 Welcome to the curl.js wiki!
 
-[[Writing AMD Modules]]
+[[Writing AMD Modules]] (work in progress)
 
 [[Plugins]]
 
