@@ -41,18 +41,21 @@ curl.js 0.5.x and more are *in the works*:
 	- normalizes some common, cross-browser stylesheet methods
 	- waits for css files to be active before proceeding (option)
 
-An example of a simple module using plugins:
+A very simple example of a module using plugins:
 
 ```javascript
 define(
-	['mylib/BaseView', 'css!mylib/CoolView.css', 'text!mylib/CoolView.html'],
-	function (BaseView, stylesheet, template) {
-		// This is our custom view, CoolView, that extends BaseView
-		// Tt comes with it's own stylesheet (CoolView.css) and
-		// template (CoolView.html).
+	['mylib/BaseView', 'text!mylib/CoolView.html', 'css!mylib/CoolView.css'],
+	function (BaseView, template) {
+		// This is our custom view controller, CoolView, that extends BaseView
+		// It comes with it's own stylesheet (CoolView.css) and
+		// template (CoolView.html).  Note: we don't need to include the
+		// css resource in the function signature above if we don't
+		// want to access it directly.
 		function CoolView (domNode) {
+			// attach our template to the view controller
 			this.template = template;
-			this.stylesheet = stylesheet;
+			// call the inherited constructor
 			BaseView.apply(this, domNode);
 		}
 	}
@@ -74,7 +77,8 @@ curl({ baseUrl: '/js/' })
 
 > Notice that the css and domReady dependencies aren't referenced in the callback
 function.  This is typical with css resources and domReady.  It's unusual to
-need a reference to a stylesheet. domReady! returns nothing (undefined).
+need a reference to a stylesheet. domReady! simply waits for the document
+to be ready and then returns nothing (empty object).
 Therefore, these can be safely omitted from the dependency list.
 
 Plugin options
@@ -102,30 +106,35 @@ curl({
 
 Please refer to each plugin for information about its options.
 
+Also, see the [[Undersanding Paths]] document for more information about
+specifying special paths for plugin-based resources.
+
 Build your own plugins!
 ---
 
 It's incredibly easy to create your own plugins.  Depending on the complexity of
 your plugin and whether you want it to build resources into the compiled
 javascript files, you'll only need to implement up to 4 API methods.
+
 TODO: page about creating plugins
 
 Plugin namespacing
 ---
 
 Plugins are just regular AMD modules that expose a handful of standard methods.
-However, in the examples above, the plugins aren't namespaced.  The plugins
-reside in curl's folder hierarchy at `curl/plugin/`.  So why don't we have to
-reference plugins using their full namespace like in the following `define()`?
+However, in the examples above, the plugins aren't namespaced even though
+the plugins reside in curl's folder hierarchy at `curl/plugin/`.  So why
+don't we have to reference plugins using their full namespace like in
+the following `define()`?
 
 ```javascript
 define(['curl/plugin/text!mylib/CoolView.html'], function (template) {});
 ```
 
-curl.js has a convenience config property, "pluginPath", that defaults to
-`curl/plugin/`.  All "naked" plugins (un-namespaced) are assumed to be located
-in the pluginPath folder.  Not only is this convenient, but it also provides
-an implmentation-agnostic method for referencing plugins.
+This is because curl.js has a convenience config property, "pluginPath", that
+defaults to `curl/plugin/`.  All "naked" plugins (un-namespaced) are assumed to
+be located in the pluginPath folder.  Not only is this convenient, but it also
+provides an implmentation-agnostic method for referencing plugins.
 
 > Not all AMD loaders that support plugins will have a "pluginPath" config
 property.  They should, however, have a way to support un-namespaced plugins.
@@ -137,7 +146,7 @@ several options:
 2. change "pluginPath" to point at your plugins folder (and move curl.js's
 plugins there if you use them)
 3. place your plugins' modules at the root of your application (i.e. where
-baseUrl points)
+baseUrl points) (but see [issue 47](https://github.com/unscriptable/curl/issues/47)!!!)
 4. use the "paths" config property to translate plugin paths like this:
 
 ```javascript
