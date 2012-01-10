@@ -74,4 +74,88 @@ Instead, it will use the "my/foo" module.
 Absolute Paths
 ---
 
-TODO
+Paths are only used when an absolute url is not used.  Typically, you won't
+use absolute paths for modules.  However, absolute paths can occasionally
+come in handy for plugin-based resources, such as css files.  For instance,
+you can specify a dependency on a remote stylesheet as follows:
+
+```js
+define(['css!//mycdn.com/path/to/stylesheets/dark.css'], function () {
+	// do something stylish
+});
+```
+
+(If a url starts with "//", it's a [protocol-relative url](http://paulirish.com/2010/the-protocol-relative-url/).
+The "http:" or "https:" will be filled-in automatically by the browser.)
+
+However, this situation would be better handled by removing the deep
+dependency from your module and moving it into the configuration:
+
+```js
+curl = {
+	paths: {
+		'themes': '//mycdn.com/path/to/stylesheets/'
+	}
+};
+```
+
+```js
+define(['css!themes/dark.css'], function () {
+	// do something stylish
+});
+```
+
+Paths and Plugins
+---
+
+In curl.js 0.6 and higher, plugins have a special path syntax that allows
+plugin-based resources to reside on a separate domain or in a parallel folder
+within the same server.  The normal syntax for it is as follows:
+
+```js
+curl = {
+	plugins: {
+		css: {
+			baseUrl: '//mycdn.com/base/path/for/all/stylesheets',
+			paths: {
+				layout: 'containers',
+				theme: 'themes'
+			}
+		},
+		text: {
+			baseUrl: '//mycdn.com/base/path/for/all/templates',
+			paths: {
+				header: 'headers',
+				footer: 'footers'
+			}
+		}
+	}
+};
+```
+
+However, there's a short-cut syntax for it that some people may prefer:
+
+```js
+curl = {
+	paths: {
+		'css!': '//mycdn.com/base/path/for/all/stylesheets', // baseUrl for css!
+		'css!layout': 'containers',
+		'css!theme': 'themes',
+		'text!: '//mycdn.com/base/path/for/all/templates', // baseUrl for text!
+		'text!header': 'headers',
+		'text!body': 'layouts'
+	}
+};
+```
+
+The previous two syntaxes are equivalent and allow you to write modules that
+look much saner (and are much more maintainable) than they would have
+been otherwise:
+
+```js
+define(['text!body/three-column', 'css!layout/three-column', 'css!theme/dark'],
+	function (template) {
+		// make magic here
+	}
+);
+```
