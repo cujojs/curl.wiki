@@ -18,4 +18,6 @@ Welcome to the curl.js wiki!
 
 [[Optimizing / concatenating files for curl.js]]
 
+[[Advanced Topics]]
+
 Did you find a problem with these docs?  Would you like to provide feedback?  Please open an [issue](https://github.com/unscriptable/curl/issues).  Thank you!
