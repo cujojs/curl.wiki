@@ -4,6 +4,8 @@ Welcome to the curl.js wiki!
 
 [[Plugins]]
 
+[[Understanding Paths]]
+
 [[Using curl.js with jQuery]]
 
 [[Optimizing / concatenating files for curl.js]]
