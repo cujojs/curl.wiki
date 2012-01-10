@@ -138,5 +138,6 @@ then the third-party script may fail if it is relying on features in 1.8.3.
 curl.js 0.6 will introduce a feature that allows you to configure separate
 configuration options per "package".  (A package is a formal or informal
 grouping of modules.)  One of these options is the specific jQuery version
-that the package requires.  curl.js will manage each version of jQuery
-separately and provide the one specified by each package.
+that the package requires.  As of curl.js 0.6.3, you will be able to
+manage each package's version of jQuery separately and provide the
+one needed by each package.
