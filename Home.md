@@ -8,6 +8,8 @@ Welcome to the curl.js wiki!
 
 [[Understanding Paths]]
 
+[[Understanding Packages]]
+
 [[Configuring curl.js]] (TODO)
 
 [[Loaders]]
