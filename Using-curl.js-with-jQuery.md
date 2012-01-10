@@ -132,7 +132,7 @@ At the moment, this is not a problem.  There are only two versions of jQuery
 that are AMD-aware: 1.7.0 and 1.7.1.
 
 However, in the future, if your code relies on a third-party script that
-attempts to load jQuery 1.8.3 (for instance), but yor code is using 1.7.4,
+attempts to load jQuery 1.8.3 (for instance), but your code is using 1.7.4,
 then the third-party script may fail if it is relying on features in 1.8.3.
 
 curl.js 0.6 will introduce a feature that allows you to configure separate
