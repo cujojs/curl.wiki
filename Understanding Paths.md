@@ -141,7 +141,7 @@ curl = {
 		'css!': '//mycdn.com/base/path/for/all/stylesheets', // baseUrl for css!
 		'css!layout': 'containers',
 		'css!theme': 'themes',
-		'text!: '//mycdn.com/base/path/for/all/templates', // baseUrl for text!
+		'text!': '//mycdn.com/base/path/for/all/templates', // baseUrl for text!
 		'text!header': 'headers',
 		'text!body': 'layouts'
 	}
