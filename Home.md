@@ -24,8 +24,6 @@ Welcome to the curl.js wiki!
 
 [[Advanced Topics]] (TODO)
 
-Did you find a problem with these docs?
-
-Would you like to provide feedback?
+Did you find a problem with these docs? Would you like to provide feedback?
 
 Please open an [issue](https://github.com/unscriptable/curl/issues).  Thank you!
