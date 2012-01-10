@@ -16,7 +16,7 @@ jQuery registers itself with the name, "jquery", all modules that list
 jQuery as a dependency must also refer to it by the exact same name.  Trying
 to refer to jQuery as any of the following module ids will fail:
 
-* "js/vender/jQuery/jquery" *(BAD: path is included)*
+* "js/vendor/jQuery/jquery" *(BAD: path is included)*
 * "jQuery" *(BAD: capitalization is different)*
 * "jquery.1.7.1.min" *(BAD: extra filename bits)*
 
@@ -24,7 +24,7 @@ The best way to ensure all code can correctly refer to jQuery as "jquery", you
 should add the following path mapping to curl.js's config:
 
 	paths: {
-		"jquery": "js/vender/jQuery/jquery.1.7.1.min"
+		"jquery": "js/vendor/jQuery/jquery.1.7.1.min"
 	}
 
 Path mappings allow modules to find dependencies without knowing their exact

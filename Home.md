@@ -10,6 +10,8 @@ Welcome to the curl.js wiki!
 
 [[Using curl.js with jQuery]]
 
+[[Using curl.js with underscore]]
+
 [[Using curl.js with CommonJS Modules]]
 
 [[Optimizing / concatenating files for curl.js]]
