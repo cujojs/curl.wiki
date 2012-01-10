@@ -10,6 +10,8 @@ Welcome to the curl.js wiki!
 
 [[Using curl.js with jQuery]]
 
+[[Using curl.js with CommonJS Modules]]
+
 [[Optimizing / concatenating files for curl.js]]
 
 Did you find a problem with these docs?  Would you like to provide feedback?  Please open an [issue](https://github.com/unscriptable/curl/issues).  Thank you!
