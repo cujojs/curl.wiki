@@ -1,18 +1,20 @@
-Welcome to the curl.js wiki!
+Getting started
+===
 
 [[Writing AMD Modules]] (work in progress)
-
-[[Plugins]]
-
-* [[js]]! plugin
 
 [[Understanding Paths]]
 
 [[Understanding Packages]]
 
+[[Plugins]]
+
+* [[js]]! plugin
+
 [[Configuring curl.js]] (TODO)
 
-[[Loaders]]
+Getting along
+===
 
 [[Using curl.js with jQuery]]
 
@@ -24,8 +26,13 @@ Welcome to the curl.js wiki!
 
 [[Optimizing / concatenating files for curl.js]]
 
+Getting serious
+===
+
 [[Advanced Topics]] (TODO)
 
-Did you find a problem with these docs? Would you like to provide feedback?
+[[Loaders]]
+
+Did you find a problem with these docs? Should we cover more topics?
 
 Please open an [issue](https://github.com/unscriptable/curl/issues).  Thank you!
