@@ -10,6 +10,8 @@ Note: Please temporarily grab a fork of the amdjs underscore lib at
 the amdjs fork accepts the most recent pull request that makes it
 fully compatible with curl.js.
 
+(Don't want to use the amdjs fork? Scroll to the bottom of this page.)
+
 You must map the path to underscore.js when configuring curl.js.
 ---
 
@@ -38,3 +40,12 @@ For more information about paths, see [[Understanding Paths]].
 For more hints about using underscore, check out the
 [[Using curl.js with jQuery]] page.  Much of the information on that page
 applies to underscore, as well.
+
+Using underscore as a plain, non-AMD javascript file
+---
+
+There is a way to use underscore without "wrapping" it in an AMD `define()`.  Simply use the js! plugin and use the !exports=_ suffix.  Like this:
+
+define(['js!path/to/underscore!exports=\_'], function (_) {
+	// use _ here!
+});
