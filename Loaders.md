@@ -45,6 +45,11 @@ Devs who need the internal API can request the curl/_privileged module
 to gain access to curl.js's internals.  (Take a peek at the curl/debug
 module for hints about how to use curl.js's internals.)
 
+Experimental
+===
+
 Note: the curl/_privileged module is experimental at this point and is
 likely to change.  Be sure to follow curl.js's dev branch closely if
 you plan to write production code using curl.js's internal APIs.
+
+The property name, "moduleLoader", may also change.
