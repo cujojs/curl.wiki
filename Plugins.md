@@ -13,6 +13,7 @@ as a module id (unless the plugin tells the loader it shouldn't).  Some typical
 plugin references:
 
 	text!mylib/page-template.html
+	wire!mylib/page-spec.js // check out the awesome [wire.js](https://github.com/cujojs/wire)!
 	link!mylib/css/reset.css
 	css!http://ajax.googleapis.com/ajax/libs/dojo/1.6/dojo/resources/dojo.css
 
@@ -22,7 +23,7 @@ curl.js <3 plugins!
 curl.js supports the AMD specification for plugins.  This means you can use any
 compatible plugin module and use it with curl.js.  curl.js also comes with its
 own collection of excellent plugins.  The following plugins are included with
-curl.js 0.5.x and more are *in the works*:
+curl.js 0.6 and more are *in the works*:
 
 * **[[js!|js]]** - loads non-AMD javascript files (non-blocking!)
 	- supports ordering of javascript files
@@ -131,23 +132,27 @@ the following `define()`?
 define(['curl/plugin/text!mylib/CoolView.html'], function (template) {});
 ```
 
-This is because curl.js has a convenience config property, "pluginPath", that
-defaults to `curl/plugin/`.  All "naked" plugins (un-namespaced) are assumed to
+This is because curl.js has a convenience config property, `pluginPath`, that
+defaults to "curl/plugin/".  All "naked" plugins (un-namespaced) are assumed to
 be located in the pluginPath folder.  Not only is this convenient, but it also
 provides an implmentation-agnostic method for referencing plugins.
 
 > Not all AMD loaders that support plugins will have a "pluginPath" config
 property.  They should, however, have a way to support un-namespaced plugins.
 
-If you create your own plugins and want to reference them "naked", you have
-several options:
+You cannot mix the `pluginPath` property with plugins that reside at the
+root of your application.  The reason for this restriction is that
+modules at the top level of your application look "naked". curl.js will
+assume that references to the top-level plugin should be prefixed with
+`pluginPath`.
 
-1. place your plugin in the same folder as curl.js's plugins
+Therefore, if you create your own plugins (or use some from other sources)
+and want to reference them "naked", you have several options:
+
+1. place your plugin in the same folder as curl.js's plugins, or
 2. change "pluginPath" to point at your plugins folder (and move curl.js's
-plugins there if you use them)
-3. place your plugins' modules at the root of your application (i.e. where
-baseUrl points) (but see [issue 47](https://github.com/unscriptable/curl/issues/47)!!!)
-4. use the "paths" config property to translate plugin paths like this:
+plugins there if you use them), or
+3. use the "paths" config property to translate plugin paths like this:
 
 ```javascript
 curl({
@@ -156,4 +161,16 @@ curl({
 	}
 }, ['myplugin!path/to/cool/resource'], bootFunc);
 ```
+
+4. place your plugins' modules at the root of your application (i.e. where
+baseUrl points) and place a "noop" paths reference to them like this:
+
+```javascript
+curl({
+	paths: {
+		myplugin: 'myplugin' // noop
+	}
+}, ['myplugin!path/to/cool/resource'], bootFunc);
+```
+
 
