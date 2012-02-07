@@ -11,7 +11,7 @@ Getting started
 
 * [[js]]! plugin
 
-[[Configuring curl.js]] (TODO)
+[[Configuring curl.js]]
 
 Getting along
 ===
