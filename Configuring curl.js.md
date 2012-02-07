@@ -86,5 +86,5 @@ preloads: an array of modules to load before any other modules.  This is a
 good way to load shims or non-AMD modules that your modules may depend upon.
 
 moduleLoader: a string specifying the alternative (non-AMD) loader to use to
-load modules.  This is an experimental feature with limited documentation.
+load modules.  More info is at the [[Loaders]] page.
 
