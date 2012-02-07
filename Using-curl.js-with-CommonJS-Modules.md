@@ -11,7 +11,7 @@ Not without help, at least.
 Some frameworks, such as SproutCore, have built-in tools to "transport"
 CommonJS Modules (CJS modules) to the browser.  AMD defines a method to do this,
 as well.  Both of these methods are achieved by wrapping the CJS modules
-with a function wrapper.  With AMD, the wrapper is a `define()` call
+with a function wrapper.  With AMD, the wrapper is simply a `define()` call
 with a [specific signature](https://github.com/amdjs/amdjs-api/wiki/AMD).
 
 Here's the AMD wrapper signature:
@@ -57,12 +57,17 @@ curl.js also allows hybrids of AMD and CJS modules by explicitly naming
 the pseudo-dependencies like the following:
 
 ```js
-define(['require', 'module'], function (require, module) {
+define(['require', 'module', 'BaseObject'], function (require, module) {
 	function MyConstructor () {}
 	MyConstructor.prototype = Object.create(require('BaseObject'));
 	module.exports = MyConstructor;
 });
 ```
+
+Note that "BaseObject" is explicitly included in the dependency list. curl.js
+will *not* scan and find the r-value require `require('BaseObject')`
+since the definition function doesn't meet the special signature as
+described above.
 
 Unwrapped CJS modules
 ---
@@ -76,6 +81,9 @@ This feature is perfect for rapid development in a dev environment, but
 is probably not the fastest choice for production.  Consider compiling
 and optimizing CJS modules, which will wrap them, for production
 environments.
+
+This feature also only works for modules loaded from the *same domain*
+because it uses XHR.
 
 Concatenating / Optimizing CJS modules
 ---
