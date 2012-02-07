@@ -1,4 +1,6 @@
-(in progress)
+(work in progress)
+
+check out this presentation for now: http://unscriptable.com/code/Using-AMD-loaders/
 
 A Basic Module
 ==========
