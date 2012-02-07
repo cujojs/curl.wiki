@@ -24,7 +24,7 @@ var mycfg = {
 	baseUrl: '/path/to/top/of/frontend/code',
 	paths: {
 		curl: 'awesome-oss/curl',
-		my: 'my', // this isn't actually needed since it is the default
+		my: 'my', // this isn't actually needed since it is a noop
 		other: '../../other/third-party/js'
 	}
 };
@@ -46,7 +46,7 @@ Complex Paths
 
 Paths may be specified at multiple levels.  This can be quite handy for
 instructing curl.js that some modules -- or even whole folders of modules --
-have been relocated.  Paths take presendence over others via specificity.
+have been relocated.  Paths take precendence over others via specificity.
 Paths that have more slashes ("/") are considered more specific and are used
 instead of any paths that match with less slashes.  Here's an example:
 
@@ -69,7 +69,10 @@ completely separate folder tree (possibly in some reused folder).  For instance,
 "my/otherapp/awesome" will be sought at "otherapp/code/awesome".
 
 Also, we've instructed curl.js to NOT use the usual "my/otherapp/foo" module.
-Instead, it will use the "my/foo" module.
+Instead, it will use the "my/foo" module.  It's important to note that if
+"my/foo" uses relative ids/paths to reference other modules, it will look
+for them relative to "my/foo", not "../../otherapp/code"!  Be sure to move
+all related module *together*.
 
 Absolute Paths
 ---
