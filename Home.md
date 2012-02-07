@@ -20,7 +20,7 @@ Getting along
 
 [[Using curl.js with underscore]]
 
-[[Using curl.js with dojo]] (TODO)
+[[Using curl.js with dojo]]
 
 [[Using curl.js with CommonJS Modules]]
 
