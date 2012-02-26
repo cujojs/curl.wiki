@@ -1,3 +1,6 @@
+Resolution Lifecycle
+---
+
 Every module or plugin-based resource that curl.js loads goes through a *resolution lifecycle*.  So, because all modules and resources are loaded asynchronously and in parallel, when modules require other dependent modules, they may find those dependencies in any of six states.  (Yes, six!)  curl.js uses promises internally to help simplify the interaction of these modules.
 
 Not all modules or resources enter all of these states, as explained below:
@@ -8,4 +11,20 @@ Not all modules or resources enter all of these states, as explained below:
 4. **Executed**: when exportable modules receive all of the exports from their dependencies (or return values from non-exportable dependencies), they execute their factory function. (Unwrapped CommonJS Modules are given a factory automatically.)  At this point, any other, dependent exportable modules are notified.
 5. **Resolved**: once a module is notified that all its exportable dependencies are executed and that all of it's non-exportable dependencies, such as normal AMD modules or plugins, are resolved, it enters the resolved state.  The factories of non-exportable modules (normal AMD modules) are executed and their return values are returned to any other waiting modules. Plugin-based resources are simply returned in whatever form they take (text strings, pointers to style sheets, functions, etc.).
 6. **Cached**: Finally, the module's exports or return value or the plugin-based resource's return result is cached, and any future request for this module is fetched from the cache directly.  
+
+Normal AMD modules go through the following steps:
+
+**Unkown** --> **In-flight** (if not in optimized file) --> **Waiting** --> **Resolved** --> **Cached**
+
+Pure CommonJS modules go through all steps:
+
+**Unkown** --> **In-flight** (if not in optimized file) --> **Exportable** --> **Executed** --> **Resolved** --> **Cached**
+
+AMD modules that explicitly depend on the "exports" pseudo-module are treated as CommonJS modules:
+
+**Unkown** --> **In-flight** (if not in optimized file) --> **Exportable** --> **Executed** --> **Resolved** --> **Cached**
+
+Plugin-based resources go through a much shorter lifecycle:
+
+**Unkown** --> **In-flight** (if not in optimized file) --> **Resolved** --> **Cached**
 
