@@ -34,7 +34,7 @@ Plugin-based resources go through a much shorter lifecycle:
 curl.js advantages
 ---
 
-Because of the complexity of dealing with CommonJS modules, circular dependencies, and plugins, many other AMD tools just don't bother. Some handle the complexity by introducing *next-turn* semantics.  Rather than attempt to deal with the asynchronous nature of script loading, *next-turn* tools defer depdency resolution until some future time when the state of the modules is more clear.  Some times this is done with a `setTimeout()` (ewww).  Other times it is done by looping over and rechecking all unresolved modules any time a new module is loaded (ouch, my cpu).
+Because of the complexity of dealing with CommonJS modules, circular dependencies, and plugins, many other AMD tools just don't bother. Some handle the complexity by introducing *next-turn* semantics.  Rather than attempt to deal with the asynchronous nature of script loading, *next-turn* tools defer depdency resolution until some future time when the state of the modules is more clear.  Some times this is done with a `setTimeout()` (*ewww*).  Other times it is done by looping over and rechecking all unresolved modules any time a new module is loaded (*ouch, my cpu*).
 
 In either case, *next-turn* tricks slow down the loading process by introducing unnecesary delays.  These delays can add up.  For instance, during development time, if you're loading an unoptimized project, curl.js is significantly faste.  We did an *very unofficial* test with 100 modules and/or plugin resources in IE7, and found that curl.js would load that project up to one minute faster than loaders that use *next-turn* tricks.  Debugging is already slow enough, isn't it?
 
