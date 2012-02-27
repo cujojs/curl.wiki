@@ -3,12 +3,7 @@ Using curl.js with underscore
 
 The creators of underscore are still deciding whether to incorporate full
 AMD support or not.  In the meantime, you can use an AMD-aware version
-at the [amdjs maintained fork](https://github.com/amdjs/underscore/blob/master/underscore.js).
-
-Note: Please temporarily grab a fork of the amdjs underscore lib at
-[unscriptable/underscore](https://github.com/unscriptable/underscore) until
-the amdjs fork accepts the most recent pull request that makes it
-fully compatible with curl.js.
+at the [amdjs maintained fork](https://github.com/amdjs/underscore).
 
 (Don't want to use the amdjs fork? Scroll to the bottom of this page.)
 
