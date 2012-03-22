@@ -29,6 +29,8 @@ Getting along
 Getting serious
 ===
 
+[[Using curl.js from a browser console]]
+
 [[Advanced Topics]] (TODO)
 
 [[Loaders]]
