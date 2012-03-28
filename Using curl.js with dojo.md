@@ -23,7 +23,7 @@ Preloading curl/shim/dojo16
 ---
 
 To preload it, use the `preloads` config property (new in curl.js 0.6) like this
-*after* including curl.js with a <script> element:
+*after* including curl.js with a script element:
 
 ```js
 curl({
@@ -38,7 +38,7 @@ curl({
 });
 ```
 
-or this if you want to configure curl *before* loading curl.js with a <script>
+or this if you want to configure curl *before* loading curl.js with a script
 element:
 
 ```js
