@@ -25,7 +25,8 @@ var mycfg = {
 	paths: {
 		curl: 'awesome-oss/curl',
 		my: 'my', // this isn't actually needed since it is a noop
-		other: '../../other/third-party/js'
+		other: '../../other/third-party/js',
+		'old-js-file.js': '../../other/third-party/js/someLegacyCode.js'
 	}
 };
 ```
@@ -33,13 +34,16 @@ var mycfg = {
 In this scenario, curl.js will look for modules and other resources that start
 with "curl", "my", and "other" in specific locations.  Examples:
 
-* "curl/loader/cjsm11": "/path/to/top/of/frontend/code/awesome-oss/curl/loader/cjsm11"
-* "my/app/controller": "/path/to/top/of/frontend/code/my/app/controller"
-* "other/junk": "/path/to/top/of/other/third-party/js/other/junk"
+* "curl/loader/cjsm11" -> "/path/to/top/of/frontend/code/awesome-oss/curl/loader/cjsm11"
+* "my/app/controller" -> "/path/to/top/of/frontend/code/my/app/controller"
+* "other/junk" -> "/path/to/top/of/other/third-party/js/other/junk"
+* "old-js-file.js" -> "/path/to/top/of/other/third-party/js/somLegacyCode.js"
 
 During url resolution, the property names (keys) in paths are matched to the
 start of the module id being required.  If there's a match, the path information
 is prepended.  If a baseUrl is also specified, it is prepended as well.
+
+Note: it's possible to map to non-module files that will be loaded by plugins, such as "someLegacyCode.js" or "dark-theme.css".  When mapping paths to these files (rather than to folders that hold those files), you *must* include the file extensions or curl.js won't be able to resolve them correctly.
 
 Complex Paths
 ---
