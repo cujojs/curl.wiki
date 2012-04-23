@@ -41,6 +41,6 @@ Using underscore as a plain, non-AMD javascript file
 
 There is a way to use underscore without "wrapping" it in an AMD `define()`.  Simply use the js! plugin and use the !exports=_ suffix.  Like this:
 
-define(['js!path/to/underscore!exports=\_'], function (_) {
+curl(['js!path/to/underscore!exports=\_'], function (_) {
 	// use _ here!
 });
