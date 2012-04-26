@@ -2,7 +2,8 @@ Using curl.js with underscore
 ===
 
 The creators of underscore are still deciding whether to incorporate full
-AMD support or not.  In the meantime, you can use an AMD-aware version
+AMD support or not. (Update: they seem to have decided to embrace the 1990's
+and ripped it out again.)  In the meantime, you can use an AMD-aware version
 at the [amdjs maintained fork](https://github.com/amdjs/underscore).
 
 (Don't want to use the amdjs fork? Scroll to the bottom of this page.)
@@ -47,3 +48,5 @@ There is a way to use underscore without "wrapping" it in an AMD `define()`.  Si
 curl(['js!path/to/underscore!exports=\_'], function (_) {
 	// use _ here!
 });
+
+Also, since underscore supports CommonJS-like environments, you can use curl,js's [Unwrapped CJS modules](https://github.com/cujojs/curl/wiki/Using-curl.js-with-CommonJS-Modules) (scroll down) feature instead.  This requires more config settings and is a bit slower since curl.js has to scan the file.
