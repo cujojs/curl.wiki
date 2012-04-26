@@ -7,6 +7,9 @@ at the [amdjs maintained fork](https://github.com/amdjs/underscore).
 
 (Don't want to use the amdjs fork? Scroll to the bottom of this page.)
 
+Better still, use [Lo-Dash](https://github.com/bestiejs/lodash).  It's smaller
+and up to 8x faster than underscore, despite having the same API.
+
 You must map the path to underscore.js when configuring curl.js.
 ---
 
