@@ -49,4 +49,4 @@ curl(['js!path/to/underscore!exports=\_'], function (_) {
 	// use _ here!
 });
 
-Also, since underscore supports CommonJS-like environments, you can use curl.js's ability to load [Unwrapped CJS modules](https://github.com/cujojs/curl/wiki/Using-curl.js-with-CommonJS-Modules) (scroll down) feature instead.  This requires more config settings and is a bit slower since curl.js has to scan the file.
+Also, since underscore supports CommonJS-like environments, you can use curl.js's ability to load [Unwrapped CJS modules](https://github.com/cujojs/curl/wiki/Using-curl.js-with-CommonJS-Modules) (scroll down).  This requires more config settings and is a bit slower since curl.js has to scan the file.
