@@ -20,7 +20,7 @@ named `curl`:
 curl = {
 	baseUrl: 'js'
 	paths: {
-		curl 'curl-0.6/curl'
+		curl: 'curl-0.6/curl'
 	}
 };
 </script>
@@ -39,7 +39,7 @@ object to `curl()` when it is *first* used:
 curl({
 	baseUrl: 'js'
 	paths: {
-		curl 'curl-0.6/curl'
+		curl: 'curl-0.6/curl'
 	}
 });
 </script>
@@ -53,7 +53,7 @@ You may also use curl's other features in the same call to `curl()`:
 var cfg = {
 	baseUrl: 'js'
 	paths: {
-		curl 'curl-0.6/curl'
+		curl: 'curl-0.6/curl'
 	}
 }
 curl(cfg, ['myapp/main']).then(function (main) {
