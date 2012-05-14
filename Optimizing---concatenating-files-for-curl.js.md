@@ -28,7 +28,7 @@ with Node, Ringo, and Narwhal, as well as with modern browsers
 JavaScriptCore on Mac OS X (in conjunction with a shell script).
 
 If you want to start experimenting with cram.js now, please use the
-dev branch [here](https://github.com/unscriptable/cram/tree/dev).
+dev branch [here](https://github.com/cujojs/cram/tree/dev).
 
 r.js
 ---
