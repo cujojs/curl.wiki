@@ -10,7 +10,7 @@ and your environment.)
 cram.js
 ---
 
-curl.js has a companion project, [cram.js](https://github.com/unscriptable/cram).
+curl.js has a companion project, [cram.js](https://github.com/cujojs/cram).
 At its core, cram.js is a simple dependency walker.  You feed it a
 "root module" (which could be your app's "main" module) and it walks
 the dependency tree, collects all modules and resources, and concatenates
