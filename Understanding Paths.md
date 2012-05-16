@@ -166,3 +166,17 @@ define(['text!body/three-column', 'css!layout/three-column', 'css!theme/dark'],
 	}
 );
 ```
+
+You can also map a single plugin-loaded resource using paths, _but be sure to include the file extension_:
+
+```js
+curl = {
+	paths: {
+		'legacy.js': 'path/to/legacy-v1.3.2/legacy.min.js'
+	}
+};
+
+curl(['js!legacy.js'], function () { /* go time! */ });
+```
+
+Note: you can't currently map an individual file and use the plugin options (e.g. "!exports").
