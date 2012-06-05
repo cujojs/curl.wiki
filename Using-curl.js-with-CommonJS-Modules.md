@@ -90,4 +90,4 @@ Concatenating / Optimizing CJS modules
 
 [RequireJS's r.js](http://requirejs.org/docs/optimization.html)
 will wrap CJS modules, as will an upcoming version of
-[cram.js](https://github.com/unscriptable/cram).
+[cram.js](https://github.com/cujojs/cram).
