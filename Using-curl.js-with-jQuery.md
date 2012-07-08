@@ -46,22 +46,23 @@ Here's a full example:
 		}
 	);
 
-`$` and `jQuery` are no longer available as global variables.
+`$` and `jQuery` are still available as global variables.
 ---
 
-If your code -- or third-party code -- relies on the `$` or `jQuery` global
-variables, they will fail.  When loaded as an AMD module, jQuery will not
-create these globals.  To fix this, your code and any third-party code you're
-using should be rewritten as modules.
+The jQuery folks decided to keep the global `$` and `jQuery` variables even if jQuery
+is loaded as an AMD module.  This was probably done to help developers migrate
+to modules.  However, it means that you'll still need to use `jQuery.noConflict()`
+if your code maybe running in an environment in which multiple versions of
+jQuery could exist or multiple libraries may try to claim the global `$`.
 
-There's a work-around for mixing modules and non-modules, but you're only
-complicating your code by using the work-around.  You're also just delaying
-the inevitable anyways:
+If your code -- or third-party code -- relies on the `$` or `jQuery` global
+variables, they won't fail, but consider this "feature" to be a work-around.  
+You're also just delaying the inevitable anyways:
 
 > The javascript community is embracing modules. Your global hackfest must come to an end.
 
 The easiest way to convert your global hackfest to be module-ish is to
-wrap each file in a `define()` call:
+wrap each non-module file in a `define()` call:
 
 	define(['jquery'], function ($) {
 		// your not-very-modular code goes here
@@ -90,54 +91,22 @@ this:
 
 It's fairly easy to wrap most third-party plugins this way, too. However, most
 jQuery plugin creators are planning to wrap their modules already.  Check with
-your plugin creators to find out when they plan to support AMD and/or [UMD](https://github.com/umdjs)
-module formats.
-
-If you're seriously desperate to get curl.js working with jQuery plugins, you
-can also do something like this:
-
-	curl(
-		{
-			baseUrl: "myApp",
-			paths: {
-				"jquery": "../jQuery1.7.1/jquery.min",
-				"plugin": "../third-party"
-			}
-		},
-		["jquery"],
-		function ($, main) {
-			// expose $ and jQuery globally (ewww!):
-			window.$ = window.jQuery = $;
-		}
-	).next(
-		// load plugins
-		["main", "js!plugin/foo.js", "js!plugin/bar.js"],
-		function (main) {
-			// code executed by main.init() can use plugins safely:
-			main.init();
-			// $ is global now:
-			$('html').removeClass('loading');
-		}
-	);
-
-This method is slower than using pure modules, but should work for most jQuery
-plugins.
+your plugin creators to find out when they plan to support AMD and/or 
+compatible [UMD](https://github.com/umdjs) module formats.
 
 curl.js does not prevent conflicts with third-party scripts that may load other versions of jQuery as an AMD module.
 ---
 
 There is no equivalent to $.noConflict() when jQuery is loaded as an AMD module.
-Whichever version is loaded *first* is the version that is used on the page.
-At the moment, this is not a problem.  There are only two versions of jQuery
-that are AMD-aware: 1.7.0 and 1.7.1.
+Whichever version is loaded *first* is the version that is used by your module.
+At the moment, this is not a problem.  curl.js has only worked with jQuery
+since jQuery 1.7.1.
 
 However, in the future, if your code relies on a third-party script that
 attempts to load jQuery 1.8.3 (for instance), but your code is using 1.7.4,
 then the third-party script may fail if it is relying on features in 1.8.3.
 
-curl.js 0.6 will introduce a feature that allows you to configure separate
+curl.js 1.0 will introduce a feature that allows you to configure separate
 configuration options per "package".  (A package is a formal or informal
 grouping of modules.)  One of these options is the specific jQuery version
-that the package requires.  As of curl.js 0.6.3, you will be able to
-manage each package's version of jQuery separately and provide the
-one needed by each package.
+that the package requires.  
