@@ -71,9 +71,8 @@ If this is a relative path, it is relative to the page.
 paths: a "hashmap" of path translations. See the [[Understanding Paths]] page
 for more details.
 
-packages: a "hashmap" or array of package definitions.  Most other AMD loaders
-support the array version.  For more information about packages, see the
-[[Understanding Packages]] page.
+packages: an array of package definitions.  For more information about packages,
+see the [[Understanding Packages]] page.
 
 plugins: a "hashmap" of plugin names to plugin configuation objects.  See the
 [[Plugins]] page for details.
@@ -88,3 +87,9 @@ good way to load shims or non-AMD modules that your modules may depend upon.
 moduleLoader: a string specifying the alternative (non-AMD) loader to use to
 load modules.  More info is at the [[Loaders]] page.
 
+dontAddFileExt: a RegExp (or string representation of a RegExp) that is used to
+determine if the url of a module should have a .js extension added. If
+the RegExp test returns true, the .js extension is *not* added.  The default
+is to *not* add a .js extension if there's a ? in the url.  To never, ever
+add the .js extension, provide `/./` or a blank string.  To always add the
+.js extension, provide a single space (or other always-failing RegExp).
