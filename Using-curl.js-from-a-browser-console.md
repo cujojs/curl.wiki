@@ -11,15 +11,15 @@ curl(['components/lightbox'], function(lightbox){
 If you want to create a module and execute it, make sure you specify a module id.  Since a console-defined module doesn't have a filename, an id is the only way curl can help other modules find it.
 
 ```js
-define( 'newLightbox' // module id (this is the important bit)
-,	function () {
-		function lightbox (displayString) {	
+define('newLightbox', // module id (this is the important bit)
+	function () {
+		function lightbox (displayString) {
     			alert(displayString);
 		}
 		return lightbox;
 	}
 );
-    
+
 curl(['newLightbox'], function(lightbox){
 	lightbox('hello');
 });
@@ -28,7 +28,7 @@ curl(['newLightbox'], function(lightbox){
 You can also dump curl's internals to the console, including the contents of the cache this way.  **IMPORTANT: The "curl/_privileged" module is not meant for public consumption and is likely to change, so _don't_ use it in your code.**
 
 ```js
-void curl("curl/_privileged", console.log);
+void curl(["curl/_privileged"], console.log.bind(console));
 ```
 
 The `void` is optional and simply stops the console from also printing the CurlApi object, which can be confusing if you're not expecting it.  If you just want to see what's in the cache, you can type a bit more:

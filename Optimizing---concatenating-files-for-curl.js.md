@@ -16,7 +16,7 @@ At its core, cram.js is a simple dependency walker.  You feed it a
 the dependency tree, collects all modules and resources, and concatenates
 them into one file.
 
-cram.js is still under development.  We use it very successfully in a
+cram.js is still in early development.  We use it very successfully in a
 few projects already, but it is still at least one rev away from being
 production-worthy, imho.  In the mean time, please consider using James
 Burke's r.js (see below).
@@ -29,6 +29,8 @@ JavaScriptCore on Mac OS X (in conjunction with a shell script).
 
 If you want to start experimenting with cram.js now, please use the
 dev branch [here](https://github.com/cujojs/cram/tree/dev).
+
+Note: cram.js will be released shortly! yay
 
 r.js
 ---

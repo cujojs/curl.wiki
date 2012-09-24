@@ -1,6 +1,9 @@
 Loaders
 ===
 
+Note: this experimental feature is deprecated and will be replaced by
+*module transforms* in curl.js 0.8.
+
 AMD isn't the only javascript module standard.  For instance, CommonJS
 defines it's own module specification.
 [CommonJS Modules/1.1](http://wiki.commonjs.org/wiki/Modules/1.1)
@@ -11,7 +14,7 @@ easy to extend curl.js to support other formats.  Module loaders (or
 just "loaders") are used to extend curl.js to understand the other
 formats.
 
-curl.js 0.6 comes with an experimental loader for CommonJS Modules/1.1,
+curl.js 0.6+ comes with an experimental loader for CommonJS Modules/1.1,
 (curl/loader/cjsm11).  Loaders to perform other tasks besides just
 interpreting other module formats are possible, too.  For instance,
 a module loader to cache AMD modules in localStorage could be implemented
@@ -22,16 +25,17 @@ package's configuration.  Here's a simple example:
 
 ```js
 curl({
-	packages: {
-		myNodeProj: {
+	packages: [
+		{
+			name: 'myNodeProj',
 			// typical package config
 			path: 'path/to/myNodeProj',
 			lib: '.',
 			main: 'main',
 			// package-specific config
-			moduleLoader: 'curl/loader/cjsm11'
+			config: { moduleLoader: 'curl/loader/cjsm11' }
 		}
-	}
+	]
 });
 ```
 

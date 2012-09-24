@@ -69,6 +69,37 @@ will *not* scan and find the r-value require `require('BaseObject')`
 since the definition function doesn't meet the special signature as
 described above.
 
+CommonJS Gotchas
+---
+
+The biggest newb mistake when using CommonJS modules in the browser is
+not realizing that CommonJS modules are "early exported".  This means that
+when a module requires another module, the required module may not be fully
+defined until **after both** factory functions have run.  This means you
+may not write code that accesses properties or methods of another function
+while a factory function executes.  You must access other modules only
+inside functions that are executed by dependent modules.
+
+```js
+// bad:
+define(function (require, exports) {
+	var a = require('a);
+	a.init(); // TypeError: doSomething may not exist yet!
+	exports.foo = function () { return a.bar; };
+});
+```
+
+```js
+// good:
+define(function (require, exports) {
+	var a = require('a), init = false;
+	exports.foo = function () {
+		if (!init) { a.init(); init = true; }
+		return a.bar;
+	};
+});
+```
+
 Unwrapped CJS modules
 ---
 

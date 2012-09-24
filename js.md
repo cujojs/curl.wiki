@@ -113,7 +113,7 @@ variable, you can name that global in the !exports option and it will be
 returned to any requesting modules.
 
 The !exports option has a second useful feature.  It can be used to ensure a js
-file loaded.  Normally, IE6-8 and Opera (up to 11.1) don't execute an onerror
+file loaded.  Normally, IE6-8 and Opera (up to 12.1) don't execute an onerror
 handler when a script file fails to load.  The !exports option helps ensure the
 loader can catch the error condition, anyways.  If the !exports global doesn't
 exist, the loader throws an exception.
@@ -142,6 +142,7 @@ curl(['js!one.js!order!exports=$.one', 'js!two.js!order!exports=$.two'],
 Bad:
 
 ```javascript
+// !order is after !exports
 curl(['js!one.js!exports=$.one!order', 'js!two.js!exports=$.two!order'],
 	function (fail1, fail2) {
 		// moar fail

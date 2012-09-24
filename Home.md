@@ -10,6 +10,11 @@ Getting started
 [[Plugins]]
 
 * [[js]]! plugin
+* [[text]]! plugin
+* [[css]]! plugin
+* [[domReady]]! plugin
+* [[link]]! plugin
+* [[async]]! plugin
 
 [[Configuring curl.js]]
 

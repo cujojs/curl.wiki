@@ -39,7 +39,6 @@ curl.js 0.6 and more are *in the works*:
 * **css!** - a more flexible css loader
 	- allows css to be built into javascript (when using cram)
 	- avoids 31-stylesheet limit in IE6-8
-	- normalizes some common, cross-browser stylesheet methods
 	- waits for css files to be active before proceeding (option)
 
 A very simple example of a module using plugins:
