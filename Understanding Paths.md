@@ -3,21 +3,23 @@ Understanding Paths
 
 Paths are a simple way to tell curl.js where to find your modules. Every dev
 wants to structure her/his project by her/his own best practices.  We're not
-going to try to force you to do it our way.  But since curl.js can't read your
+going to try to force you to do it our way.  Since curl.js can't read your
 mind, you must tell it where to find your modules.
 
-Note: paths are not as flexible as packages.  Packages are the preferred method
-to organize your code and to configure curl.js.  Paths, however, are easy
-for smallish projects and may be a good choice for prototyping.
+Note: paths are not as configurable as packages.  Packages are the preferred
+method to organize your code and to configure curl.js.  Paths, however, are
+easy for smallish projects and may be a good choice for getting started
+quickly.
 
 Simple Paths
 ---
 
-curl.js uses a config property called `paths` that acts like a
-hash map.  The properties (a.k.a. keys) are typically module ids or package
-names.  The values are paths to the locations of those modules or packages.
+curl.js uses a configuration object called `paths` that acts like a
+hash map.  The properties (a.k.a. keys) of the paths object are typically
+module ids or package names.  The values are paths to the locations of
+those modules or packages.
 
-A typical config might look like this:
+A typical paths config might look like this:
 
 ```js
 var mycfg = {
@@ -43,18 +45,11 @@ During url resolution, the property names (keys) in paths are matched to the
 start of the module id being required.  If there's a match, the path information
 is prepended.  If a baseUrl is also specified, it is prepended as well.
 
-Note: it's possible to map to non-module files that will be loaded by plugins,
-such as "someLegacyCode.js" or "dark-theme.css".  When mapping paths to these
-files (rather than to folders that hold those files), you *may or may not*
-include the file extensions.  If you include the file extension in the paths
-configuration, you must include it wherever you reference the file
-or curl.js won't be able to resolve it correctly.
-
 Complex Paths
 ---
 
 Paths may be specified at multiple levels.  This can be quite handy for
-instructing curl.js that some modules -- or even whole folders of modules --
+telling curl.js that some modules -- or even whole folders of modules --
 have been relocated.  Paths use specificity to determine precedence.
 Paths that have more slashes ("/") are considered more specific and are used
 instead of any paths that match with less slashes.  Here's an example:
@@ -63,7 +58,6 @@ instead of any paths that match with less slashes.  Here's an example:
 var mycfg = {
 	baseUrl: 'app/code', // relative to current page!
 	paths: {
-		'my/app': 'my/app',
 		'my/otherapp': '../../otherapp/code',
 		'my/otherapp/foo': 'my/foo'
 	}
@@ -76,7 +70,7 @@ completely separate folder tree (possibly in some reused folder).  For instance,
 
 Also, we've instructed curl.js to NOT use the usual "my/otherapp/foo" module.
 Instead, it will use the "my/foo" module.  It's important to note that if
-"my/foo" uses relative ids/paths to reference other modules, it will look
+"my/foo" uses relative ids to require dependencies, it will look
 for them relative to where "my/foo" would have been *if we didn't relocate it*.
 If you plan to relocate a module that has relative dependencies, consider
 relocating those dependencies as well.  (Note: this behavior changed in
@@ -86,10 +80,10 @@ module.)
 Absolute Paths
 ---
 
-Paths are only used when an absolute url is not used.  Typically, you won't
-use absolute paths for modules.  However, absolute paths can occasionally
-come in handy for plugin-based resources, such as css files.  For instance,
-you can specify a dependency on a remote stylesheet as follows:
+Paths are only used when an absolute url is not specified.  Typically, you don't
+want to use absolute paths for modules.  However, absolute paths can
+occasionally come in handy for plugin-based resources, such as css files.
+For instance, you can specify a dependency on a remote stylesheet as follows:
 
 ```js
 define(['css!//mycdn.com/path/to/stylesheets/dark.css'], function () {
@@ -101,7 +95,7 @@ define(['css!//mycdn.com/path/to/stylesheets/dark.css'], function () {
 The "http:" or "https:" will be filled-in automatically by the browser.)
 
 However, this situation would be better handled by removing the deep
-dependency from your module and moving it into the configuration:
+knowledge from your module and moving it into the configuration:
 
 ```js
 curl = {
@@ -184,14 +178,32 @@ curl = {
 curl(['js!legacy.js'], function () { /* go time! */ });
 ```
 
-Note: you can't currently map an individual file and use the plugin's options
-(e.g. "!exports").
+When mapping paths to plugin-based resources (rather than to folders that
+hold those resources), you *may or may not* include the file extensions.
+If you include the file extension in the paths configuration, you must
+include it wherever you reference the file or curl.js won't be able to
+resolve it correctly.
+
+```js
+curl({
+	paths: {
+		// since the extension is provided here...
+		"reset.css": "css/mobile/base.css"
+	}
+});
+// (later, in another file)
+// ...it's also needed here
+define(["css!reset.css"], function (reset) {});
+```
+
+Note: you can't currently map an individual file and use the plugin's
+per-resource options (e.g. "js!legacy.js!exports=myGlobalVar").
 
 Id Resolution vs. Url Resolution
 ---
 
-curl.js locates dependencies in multiple steps.  To simplify the process,
-we'll skip plugins, reducing the process to just two steps:
+curl.js locates dependencies in two steps.  (It's actually a bit more
+complicated when concerning plugins.  More on that later.)
 
 1. Id resolution
 2. Url resolution
@@ -257,11 +269,13 @@ are configured via the "pluginPath" option (which will soon be renamed
 
 The other id transform is for packages' main modules.  CommonJS (and by
 extension, AMD) allows developers to refer to the primary module of a package
-by simply specifying the name of the package.  For instance, wire.js has
-a main module that is also called "wire".  Rather than refer to the main
+by simply specifying the name of the package.  For instance, [cujojs/wire](https://github.com/cujojs/wire)
+has a main module that is also called "wire".  Rather than refer to the main
 module as `wire/wire`, we refer to it as just `wire`.  curl.js uses the
 package's configuration to determine what the actual id of the package is
 and transforms it when the developer omits it.
+
+curl.js uses the transformed id to track a module internally.
 
 Resolving urls
 ===
@@ -271,8 +285,13 @@ module so it can fetch it, if necessary.  curl.js uses the paths and the
 packages configuration information to determine the url.  As specified
 earlier, paths and packages information are stored as key-value pairs.  The
 keys are the module ids and the values are url paths.  (In the case of packages,
-the defacto AMD configuration format for specifying packages is as an array,
+the _de facto_ AMD configuration format for specifying packages is as an array,
 not a set of key-value pairs.  The name and location properties of each
 configured package can be thought of as the key-value pair. curl.js
 supports the standardized configuration format and translates internally
 to an actual key-value pair.)
+
+curl.js also keeps track of modules' urls in case the developer has specified
+the same file using different module ids -- or a module id in one place and
+a url in another.  This situation is highly likely to be caused by a
+developer error, but there are actually a few valid use cases for doing this.
