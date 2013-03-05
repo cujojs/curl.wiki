@@ -36,7 +36,7 @@ Getting along
 Getting serious
 ===
 
-[[Using curl.js from a browser console]]
+[[Debugging]]
 
 [[Advanced Topics]] (TODO)
 
