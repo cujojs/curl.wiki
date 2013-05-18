@@ -25,7 +25,7 @@ named `curl`:
 ```html
 <script>
 curl = {
-	baseUrl: 'js'
+	baseUrl: 'js',
 	paths: {
 		curl: 'curl-0.6/curl'
 	}
@@ -44,7 +44,7 @@ object to `curl()` when it is *first* used:
 <script src="js/curl-0.6/curl/src/curl.js"><script>
 <script>
 curl({
-	baseUrl: 'js'
+	baseUrl: 'js',
 	paths: {
 		curl: 'curl-0.6/curl'
 	}
@@ -58,7 +58,7 @@ You may also load modules in the same call to `curl()`:
 <script src="js/curl-0.6/curl/src/curl.js"><script>
 <script>
 var cfg = {
-	baseUrl: 'js'
+	baseUrl: 'js',
 	paths: {
 		curl: 'curl-0.6/curl'
 	}
