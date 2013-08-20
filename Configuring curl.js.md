@@ -128,5 +128,5 @@ defineName, this is a vital feature for creating third-party scripts/widgets.
 Configuring packages
 ---
 
-curl.js can configure each pacakge differently. See
+curl.js can configure each package differently. See
 [[Package-centric-Configuration]] for more information.
