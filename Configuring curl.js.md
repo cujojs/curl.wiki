@@ -69,6 +69,19 @@ curl(cfg, ['myapp/main']).then(function (main) {
 </script>
 ```
 
+There is also a `curl.config()` function to just configure curl:
+
+```html
+<script>
+curl.config({
+	baseUrl: 'js',
+	paths: {
+		curl: 'curl-0.6/curl'
+	}
+});
+</script>
+```
+
 curl.js's common configuration options
 ---
 
