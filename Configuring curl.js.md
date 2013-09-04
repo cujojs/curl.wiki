@@ -107,9 +107,9 @@ that don't have any path information already ("naked" plugins). See the
 preloads: an array of modules to load before any other modules.  This is a
 good way to load shims or non-AMD modules that your modules may depend upon.
 
-moduleLoader: (experimental) a string specifying the alternative (non-AMD)
-loader to use to load modules.  More info is at the [[Loaders]] page.
-Note: this config option **will** change in the very near future.
+loader: (previously called "moduleLoader") a string specifying the 
+alternative (non-AMD) loader to use to load modules.  More info is at the 
+[[Loaders]] page.
 
 dontAddFileExt: a RegExp (or string representation of a RegExp) that is used to
 determine if the url of a module should have a .js extension added. If
