@@ -1,6 +1,3 @@
-Loaders
-===
-
 AMD isn't the only javascript module standard.  For instance, CommonJS
 defines it's own module specification.
 [CommonJS Modules/1.1](http://wiki.commonjs.org/wiki/Modules/1.1)
