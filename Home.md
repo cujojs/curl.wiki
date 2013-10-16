@@ -3,7 +3,7 @@
 Getting started
 ===
 
-[[Writing AMD Modules]] (work in progress)
+[Tutorials on modules (cujojs.com)](http://know.cujojs.com/tutorials/modules/authoring-amd-modules)
 
 [[Understanding Paths]]
 
