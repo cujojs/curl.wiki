@@ -38,6 +38,8 @@ Getting serious
 
 [[Non AMD Loaders]]
 
+[[Bootstrapping]]
+
 ---
 
 Did you find a problem with these docs? Should we cover more topics?
