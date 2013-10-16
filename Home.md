@@ -38,9 +38,7 @@ Getting serious
 
 [[Debugging]]
 
-[[Advanced Topics]] (TODO)
-
-[[Loaders]]
+[[Non AMD Loaders]]
 
 Did you find a problem with these docs? Should we cover more topics?
 
