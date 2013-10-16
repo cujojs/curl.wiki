@@ -1,5 +1,3 @@
----
-
 Getting started
 ===
 
@@ -39,6 +37,8 @@ Getting serious
 [[Debugging]]
 
 [[Non AMD Loaders]]
+
+---
 
 Did you find a problem with these docs? Should we cover more topics?
 
