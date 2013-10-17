@@ -67,7 +67,9 @@ Therefore, at development time, you should expect to see a 404 error in the cons
 Why `data-curl-run`?
 ===
 
-So, why not use `data-main` like other AMD loaders?  curl.js looks for the HTML attribute `data-curl-run` rather than `data-main` for three important reasons:
+So, why not use `data-main` like other AMD loaders?  
+
+curl.js looks for the HTML attribute `data-curl-run` rather than `data-main` for three important reasons:
 
 1. RequireJS (and other AMD loaders) don't clean up `data-main` after using it.  Subsequent loaders on the page could accidentally use it again!
 2. curl.js allows more than one run.js file to be specified in the attribute.  This feature is designed to allow you to quickly toggle between a standalone run.js and a bundle file without changing the HTML source.
