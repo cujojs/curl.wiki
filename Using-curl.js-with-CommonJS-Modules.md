@@ -83,8 +83,8 @@ inside functions that are executed by dependent modules.
 ```js
 // bad:
 define(function (require, exports) {
-	var a = require('a);
-	a.init(); // TypeError: doSomething may not exist yet!
+	var a = require('a');
+	a.init(); // TypeError: init may not exist yet!
 	exports.foo = function () { return a.bar; };
 });
 ```
@@ -92,7 +92,7 @@ define(function (require, exports) {
 ```js
 // good:
 define(function (require, exports) {
-	var a = require('a), init = false;
+	var a = require('a'), init = false;
 	exports.foo = function () {
 		if (!init) { a.init(); init = true; }
 		return a.bar;
