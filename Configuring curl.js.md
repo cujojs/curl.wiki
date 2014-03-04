@@ -31,7 +31,7 @@ curl = {
 	}
 };
 </script>
-<script src="js/curl-0.6/curl/src/curl.js"><script>
+<script src="js/curl-0.6/curl/src/curl.js"></script>
 ```
 
 Configuring curl.js after curl.js is loaded
