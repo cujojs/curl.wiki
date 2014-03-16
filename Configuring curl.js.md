@@ -88,54 +88,54 @@ curl.js's common configuration options
 curl.js has some common configuration options.  There are also plugin-specific
 options that are described in the documentation for those plugins.
 
-baseUrl: a string describing where the root of your javascript files resides.
+**baseUrl:** a string describing where the root of your javascript files resides.
 If this is a relative path, it is relative to the page.
 
-paths: a "hashmap" of path translations. See the [[Understanding Paths]] page
+**paths:** a "hashmap" of path translations. See the [[Understanding Paths]] page
 for more details.
 
-packages: an array of package definitions.  For more information about packages,
+**packages:** an array of package definitions.  For more information about packages,
 see the [[Understanding Packages]] page.
 
-plugins: a "hashmap" of plugin names to plugin configuation objects.  See the
+**plugins:** a "hashmap" of plugin names to plugin configuation objects.  See the
 [[Plugins]] page for details.
 
-pluginPath: a string that points to the location of any plugin references
+**pluginPath:** a string that points to the location of any plugin references
 that don't have any path information already ("naked" plugins). See the
 [[Plugins]] page for details.
 
-preloads: an array of modules to load before any other modules.  This is a
+**preloads:** an array of modules to load before any other modules.  This is a
 good way to load shims or non-AMD modules that your modules may depend upon.
 
-loader: (previously called "moduleLoader") a string specifying the 
+**loader:** (previously called "moduleLoader") a string specifying the 
 alternative (non-AMD) loader to use to load modules.  More info is at the 
 [[Loaders]] page.
 
-dontAddFileExt: a RegExp (or string representation of a RegExp) that is used to
+**dontAddFileExt:** a RegExp (or string representation of a RegExp) that is used to
 determine if the url of a module should have a .js extension added. If
 the RegExp test returns true, the .js extension is *not* added.  The default
 is to *not* add a .js extension if there's a ? in the url.  To never, ever
 add the .js extension, provide `/./` or a blank string.  To always add the
 .js extension, provide a single space (or other always-failing RegExp).
 
-apiName: a string that specifies the name of curl.js's public object. By
+**apiName:** a string that specifies the name of curl.js's public object. By
 default, this is "curl", so curl.js creates a global object: `window.curl`.
 Some devs use this feature to rename `curl()` to `require()`, although this
 is *not recommended* unless you absolutely require cross-loader global code
 and **you have sufficient experience to recognize when you've created a
 module that mistakenly omits a reference to a "local require"**.
 
-apiContext: an object on which curl.js will create the public api. By default,
+**apiContext:** an object on which curl.js will create the public api. By default,
 this is the global object (`window` in a browser, `global` in CommonJS).  This
 feature is especially useful for namespacing `curl()`.
 
-defineName: a string that renames AMD's global `define()` function.  This can
+**defineName:** a string that renames AMD's global `define()` function.  This can
 be handy for creating a third-party script or widget that may be placed on a
 page that uses an AMD loader.  Note: until curl.js 0.8, your modules must use
 the same name!  You can also use cram.js (or r.js?) to transform calls to
 `define()` to your custom name.
 
-defineContext: an object on which to place the AMD `define()` function.  Like
+**defineContext:** an object on which to place the AMD `define()` function.  Like
 defineName, this is a vital feature for creating third-party scripts/widgets.
 
 Configuring packages
