@@ -44,4 +44,4 @@ Getting serious
 
 Did you find a problem with these docs? Should we cover more topics?
 
-Please open an [issue](https://github.com/unscriptable/curl/issues).  Thank you!
+Please open an [issue](https://github.com/cujojs/curl/issues).  Thank you!
