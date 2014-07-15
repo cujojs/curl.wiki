@@ -97,7 +97,7 @@ curl({
 		},
 		// css! plugin global options
 		css: {
-			nowait: true
+			cssNoWait: true
 		}
 	},
 	baseUrl: '/path/to/myapp/'
