@@ -38,7 +38,7 @@ with "curl", "my", and "other" in specific locations.  Examples:
 
 * "curl/loader/cjsm11" -> "/path/to/top/of/frontend/code/awesome-oss/curl/loader/cjsm11"
 * "my/app/controller" -> "/path/to/top/of/frontend/code/my/app/controller"
-* "other/junk" -> "/path/to/top/of/other/third-party/js/other/junk"
+* "other/junk" -> "/path/to/top/of/other/third-party/js/junk"
 * "old-js-file.js" -> "/path/to/top/of/other/third-party/js/somLegacyCode.js"
 
 During url resolution, the property names (keys) in paths are matched to the
