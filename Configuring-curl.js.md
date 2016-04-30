@@ -41,7 +41,7 @@ To configure curl after it has been loaded, pass the configuration
 object to `curl()` when it is *first* used:
 
 ```html
-<script src="js/curl-0.6/curl/src/curl.js"><script>
+<script src="js/curl-0.6/curl/src/curl.js"></script>
 <script>
 curl({
 	baseUrl: 'js',
@@ -55,7 +55,7 @@ curl({
 You may also load modules in the same call to `curl()`:
 
 ```html
-<script src="js/curl-0.6/curl/src/curl.js"><script>
+<script src="js/curl-0.6/curl/src/curl.js"></script>
 <script>
 var cfg = {
 	baseUrl: 'js',
@@ -97,7 +97,7 @@ for more details.
 **packages:** an array of package definitions.  For more information about packages,
 see the [[Understanding Packages]] page.
 
-**plugins:** a "hashmap" of plugin names to plugin configuation objects.  See the
+**plugins:** a "hashmap" of plugin names to plugin configuration objects.  See the
 [[Plugins]] page for details.
 
 **pluginPath:** a string that points to the location of any plugin references
@@ -114,7 +114,7 @@ alternative (non-AMD) loader to use to load modules.  More info is at the
 **dontAddFileExt:** a RegExp (or string representation of a RegExp) that is used to
 determine if the url of a module should have a .js extension added. If
 the RegExp test returns true, the .js extension is *not* added.  The default
-is to *not* add a .js extension if there's a ? in the url.  To never, ever
+is to *not* add a .js extension if there's a ? in the URL.  To never, ever
 add the .js extension, provide `/./` or a blank string.  To always add the
 .js extension, provide a single space (or other always-failing RegExp).
 
@@ -125,7 +125,7 @@ is *not recommended* unless you absolutely require cross-loader global code
 and **you have sufficient experience to recognize when you've created a
 module that mistakenly omits a reference to a "local require"**.
 
-**apiContext:** an object on which curl.js will create the public api. By default,
+**apiContext:** an object on which curl.js will create the public API. By default,
 this is the global object (`window` in a browser, `global` in CommonJS).  This
 feature is especially useful for namespacing `curl()`.
 
