@@ -1,1 +1,0 @@
-kyuk,uk,uik,
